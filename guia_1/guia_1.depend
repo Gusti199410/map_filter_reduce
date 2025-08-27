@@ -1,0 +1,18 @@
+# depslib dependency file v1.0
+1756143578 source:c:\users\thebestgus\desktop\guia de ejercicio\guia_1\guia1.c
+	"header.h"
+
+1756133481 c:\users\thebestgus\desktop\guia de ejercicio\guia_1\header.h
+	<stdio.h>
+	<stdlib.h>
+
+1756145817 source:c:\users\thebestgus\desktop\guia de ejercicio\guia_1\main.c
+	"header.h"
+	"Normalizar.h"
+
+1756145680 source:c:\users\thebestgus\desktop\guia de ejercicio\guia_1\normalizar.c
+	"Normalizar.h"
+
+1756143681 c:\users\thebestgus\desktop\guia de ejercicio\guia_1\normalizar.h
+	"Normalizar.h"
+
