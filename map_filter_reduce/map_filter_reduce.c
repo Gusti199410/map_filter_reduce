@@ -14,7 +14,7 @@ void mi_map(void *vec,size_t ce,size_t tam_Elemento,void multiplicar(void*,int))
     char *fin=(char*)vec+(ce * tam_Elemento);
     while(inicio<fin)
     {
-        multiplicar(inicio,5);     ///APLICO LA ACCION DEMANDADA
+        multiplicar(inicio,1);     ///APLICO LA ACCION DEMANDADA
         inicio+=tam_Elemento;/// AVANZO 1 POSICION OSEA EL TAMANIO DEL ELEMENTO QUE CONTIENE EL VEC
 
     }
@@ -28,39 +28,40 @@ bool es_Par(void *el)
     return false;
 }
 
-void mi_filter(void *vec,size_t *ce,size_t tam_Elemento,int condicion(void*))
- {
-    void *fin=vec+ (*ce*tam_Elemento);
+void mi_filter(void *vec, size_t *ce,size_t tam_Elemento,int condicion(void *))
+{
+    void *inicio=vec;
+    void *fin=vec+(*ce*tam_Elemento);
     void *pos;
-
-    ///RECORRER EL ARRAY MIENTRAS NO SE HAYA LLEGADO AL FINAL
-
-    while(vec<fin)
+    while(inicio<fin)
     {
-        if(!ondicion(vec))
-
+        if(!condicion(inicio))
         {
-            pos=vec+tam_Elemento;
-            memmove(vec,pos,fin-pos);
+            pos=inicio+4; ///si es un entero ubico la posicion del elemento que quiero borrar
+                       ///y se agrego el tamaño que ocupa el elemento en este caso 4 byte osea que obtengo la direccion del elemento que voy a pegar
+
+            memmove(inicio,pos,fin-pos);///fin-pos me da la diferencia de byte que se va a utilizar
             fin-=tam_Elemento;
-            (*ce)--;///REDUCIR EL TAMAÑO DEL ARRAY
+            (*ce)--;
         }else
         {
-            ///AVANZASOLO SI NO SE ELIMINO EL ELEMENTO
-            vec+=tam_Elemento;
+            inicio+=tam_Elemento;/// es tamaño del elemento porq es un puntero a void;
         }
     }
+    vec=inicio;
+}
+void sumarInt(void*acumulador,void *actual)
+{
+    *(int*)acumulador+=*(int*)actual;
+}
 
- }
-
- void *reduce(void*vec,size_t ce,size_t tam_Elemento, void reductor(void*,void*),void*acumulador)///Acumulador es una funcion que retorna un puntero
- {
-     void *fin= vec + (ce*tam_Elemento);
-
-     while(vec<fin)
-     {
+void *reduce(void *vec, size_t ce, size_t tam_Elemento, void reductor(void*,void*),void *acumulador)
+{
+    void *fin= vec+ce*tam_Elemento;
+    while(vec<fin)
+    {
         reductor(acumulador,vec);
         vec+=tam_Elemento;
-     }
-     return acumulador;
- }
+    }
+    return acumulador;
+}
