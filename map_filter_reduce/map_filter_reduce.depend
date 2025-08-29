@@ -1,0 +1,16 @@
+# depslib dependency file v1.0
+1756309345 source:c:\users\thebestgus\desktop\guia de ejercicio\map_filter_reduce\main.c
+	"header.h"
+	<stdio.h>
+	<stdlib.h>
+
+1756476531 c:\users\thebestgus\desktop\guia de ejercicio\map_filter_reduce\header.h
+	<stdio.h>
+	<stdlib.h>
+	<stdbool.h>
+
+1756310221 source:c:\users\thebestgus\desktop\guia de ejercicio\map_filter_reduce\map_filter_reduce.c
+	"header.h"
+	<string.h>
+	<stdbool.h>
+
